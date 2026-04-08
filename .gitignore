@@ -1,0 +1,22 @@
+# Environnement Python
+venv/
+__pycache__/
+*.pyc
+.python-version
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+
+# Fichiers système
+.DS_Store
+.env
+
+# Fichiers locaux formateur
+Atelier0_Depot_Formateur.md
+.user.yml

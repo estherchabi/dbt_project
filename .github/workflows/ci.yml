@@ -1,0 +1,38 @@
+name: CI Data Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  dbt-ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install dbt-duckdb
+
+      # TODO : ajouter l'installation de sqlfluff et sqlfluff-templater-dbt
+
+      # TODO : ajouter l'étape de lint SQL avec sqlfluff
+      # Commande attendue : sqlfluff lint models/ --dialect duckdb --templater dbt
+
+      # TODO : ajouter l'étape dbt run
+      # Commande attendue : dbt run --profiles-dir . --project-dir dbt_project/
+
+      # TODO : ajouter l'étape dbt test
+      # Commande attendue : dbt test --profiles-dir . --project-dir dbt_project/
+
+      # TODO : ajouter la génération de la documentation dbt
+      # Commande attendue : dbt docs generate --profiles-dir . --project-dir dbt_project/
